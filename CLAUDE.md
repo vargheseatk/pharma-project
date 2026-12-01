@@ -38,6 +38,8 @@ npm run pharma -- insert problems '{"project":"stock-out-portal","title":"..."}'
 Both sites live on `vargheseatk.github.io`, so they share browser storage:
 - localStorage keys are `pharma.*` (My Planner uses `planner.*`); the Supabase login token is shared on purpose.
 - The service worker's caches are `pharma-v<N>` and it only ever deletes caches starting with `pharma-`.
+- The manifest `id` is `/pharma-project/`. Chrome resolves `id` against the site root, so `./` would make it the
+  same installed app as My Planner (whose id `./` resolves to `/`). Never change either id: installs would break.
 
 ## Secrets
 

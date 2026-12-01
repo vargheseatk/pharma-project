@@ -2,7 +2,7 @@
   "name": "Pharma Project",
   "short_name": "Pharma",
   "description": "Errands, projects, questions and problem statements.",
-  "id": "./",
+  "id": "/pharma-project/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
