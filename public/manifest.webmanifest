@@ -65,6 +65,18 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "Jot an idea",
+      "short_name": "Idea",
+      "url": "./#i/unsorted",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

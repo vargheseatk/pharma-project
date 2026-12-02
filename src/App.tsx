@@ -6,6 +6,7 @@ import { TasksPanel } from './views/Tasks'
 import { Errands } from './views/Errands'
 import { Questions } from './views/Questions'
 import { Problems } from './views/Problems'
+import { Ideas, unsortedIdeas } from './views/Ideas'
 import { NewTrack, TrackDetails } from './views/Tracks'
 import { Settings } from './views/Settings'
 import { Login } from './views/Login'
@@ -18,8 +19,9 @@ import { goPage, goPanel, goTrack, readHash, type Panel } from './nav'
 const VIEWS: { panel: Panel; label: string; icon: IconName }[] = [
   { panel: 'errands', label: 'Errands', icon: 'check' },
   { panel: 'tasks', label: 'Projects', icon: 'list' },
-  { panel: 'questions', label: 'Questions', icon: 'ideas' },
+  { panel: 'questions', label: 'Questions', icon: 'quote' },
   { panel: 'problems', label: 'Problems', icon: 'flag' },
+  { panel: 'ideas', label: 'Ideas', icon: 'ideas' },
 ]
 
 // A saved login on this device: open straight away instead of waiting for the network.
@@ -73,11 +75,13 @@ function Shell() {
   }, [])
 
   const trackId = route.page === 'board' ? route.trackId : null
+  const bucket = route.page === 'board' ? route.bucket : undefined
 
   // The URL can pick the view: a project opens Projects, #v/<panel> opens that panel.
   useEffect(() => {
     if (route.page !== 'board') return
-    if (route.trackId) setPanel('tasks')
+    if (route.bucket !== undefined) setPanel('ideas')
+    else if (route.trackId) setPanel('tasks')
     else if (route.panel) setPanel(route.panel)
   }, [route])
 
@@ -105,10 +109,11 @@ function Shell() {
     tasks: 0,
     questions: data.questions.filter((q) => q.status === 'open').length,
     problems: data.problems.filter((p) => p.status === 'picked').length,
+    ideas: unsortedIdeas(data.ideas).length,
   }
   const showPanel = (p: Panel) => {
     setPanel(p)
-    if (route.page !== 'board' || route.panel || (trackId && p !== 'tasks')) goTrack(null)
+    if (route.page !== 'board' || route.panel || bucket !== undefined || (trackId && p !== 'tasks')) goTrack(null)
     window.scrollTo(0, 0)
   }
   const on = (p: Panel) => route.page === 'board' && panel === p
@@ -151,7 +156,7 @@ function Shell() {
             <p className="empty">Loading…</p>
           ) : route.page === 'board' ? (
             <div className={`board show-${panel}`}>
-              {panel === 'tasks' ? <TasksPanel trackId={trackId} /> : panel === 'questions' ? <Questions /> : panel === 'problems' ? <Problems /> : <Errands />}
+              {panel === 'tasks' ? <TasksPanel trackId={trackId} /> : panel === 'questions' ? <Questions /> : panel === 'problems' ? <Problems /> : panel === 'ideas' ? <Ideas bucket={bucket ?? null} /> : <Errands />}
             </div>
           ) : (
             <Settings />

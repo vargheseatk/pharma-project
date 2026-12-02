@@ -2,8 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { supabase } from './supabase'
 import type { Data, TableName } from './types'
 
-const TABLES: TableName[] = ['tracks', 'tasks', 'questions', 'problems']
-const EMPTY: Data = { tracks: [], tasks: [], questions: [], problems: [] }
+const TABLES: TableName[] = ['tracks', 'tasks', 'questions', 'problems', 'ideas', 'idea_groups']
+const EMPTY: Data = { tracks: [], tasks: [], questions: [], problems: [], ideas: [], idea_groups: [] }
 // These tables live next to My Planner's in the same Supabase project, so their real names carry a prefix.
 const db = (t: TableName) => `pharma_${t}`
 
@@ -20,6 +20,8 @@ const DEFAULTS: Partial<Record<TableName, Record<string, unknown>>> = {
   tasks: { track_id: null, notes: null, status: 'todo', waiting_on: null, start_on: null, due_on: null, priority: 2, lane: 'later', checklist: [], done_at: null, sort: 0 },
   questions: { track_id: null, ask_who: null, answer: null, status: 'open', sort: 0 },
   problems: { track_id: null, detail: null, status: 'backlog', sort: 0 },
+  ideas: { track_id: null, group_id: null, status: 'inbox', source: 'portal', sort: 0 },
+  idea_groups: { color: '#8a7f72', sort: 0 },
 }
 
 type Row = { id: string }

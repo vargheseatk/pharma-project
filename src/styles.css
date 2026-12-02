@@ -574,7 +574,7 @@ button.cal-ev { cursor: pointer; display: inline-block; }
   .cal-cell .cal-ev { font-size: 0; padding: 0; height: 5px; border-left: 0; border-radius: 3px; flex: none; }
   .cal-cell .cal-ev .icon-svg { display: none; }
   .trow .icon-btn.ghost { display: none; }
-  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; position: fixed; inset: auto 0 0; z-index: 30; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: .35rem .3rem calc(.35rem + env(safe-area-inset-bottom)); }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; position: fixed; inset: auto 0 0; z-index: 30; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: .35rem .3rem calc(.35rem + env(safe-area-inset-bottom)); }
   .tabbar button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: .1rem; color: var(--muted); font-size: .68rem; font-weight: 500; padding: .3rem 0; position: relative; }
   .tabbar button.on { color: var(--accent); }
   .tabbar .badge { position: absolute; top: 0; left: 58%; margin: 0; }

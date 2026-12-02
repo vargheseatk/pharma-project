@@ -2,7 +2,7 @@
 // The page shell opens from the phone's copy and refreshes in the background (a deploy shows up on the
 // next open). Hashed assets and Google Fonts are cache-first. Supabase calls are never cached:
 // the app keeps its own saved copy of the data.
-const CACHE = 'pharma-v2'
+const CACHE = 'pharma-v3'
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com']
 
 self.addEventListener('install', (e) => {

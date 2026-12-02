@@ -3,6 +3,7 @@ export type TaskStatus = 'todo' | 'doing' | 'waiting' | 'done' | 'dropped'
 export type Lane = 'now' | 'later'
 export type QuestionStatus = 'open' | 'answered' | 'dropped'
 export type ProblemStatus = 'backlog' | 'picked' | 'solved' | 'parked'
+export type IdeaStatus = 'inbox' | 'kept' | 'parked' | 'converted' | 'dropped'
 
 // A project. Called a track in code to match My Planner.
 export interface Track {
@@ -59,11 +60,33 @@ export interface Problem {
   created_at: string
 }
 
+export interface Idea {
+  id: string
+  body: string
+  track_id: string | null
+  group_id: string | null
+  status: IdeaStatus
+  source: 'portal' | 'claude'
+  sort: number
+  created_at: string
+}
+
+// An idea bucket (a heading ideas are kept under).
+export interface IdeaGroup {
+  id: string
+  name: string
+  color: string
+  sort: number
+  created_at: string
+}
+
 export interface Data {
   tracks: Track[]
   tasks: Task[]
   questions: Question[]
   problems: Problem[]
+  ideas: Idea[]
+  idea_groups: IdeaGroup[]
 }
 
 export type TableName = keyof Data
