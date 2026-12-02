@@ -16,7 +16,7 @@ npm run pharma -- project "Stock-out portal" --purpose "..."     # slug = lowerc
 npm run pharma -- task "Map the 15 input files" --project stock-out-portal --lane now --check "a|b"
 npm run pharma -- question "Which files change daily?" --project stock-out-portal --who "Sameer"
 npm run pharma -- problem "Stock-outs are found too late" --project stock-out-portal --detail "..." [--status picked]
-npm run pharma -- idea "Use WhatsApp for stock alerts" --bucket "Portal ideas"   # no --bucket = Unsorted
+npm run pharma -- idea "Use WhatsApp for stock alerts"
 npm run pharma -- done <task id or prefix>
 npm run pharma -- update questions <id> '{"answer":"...","status":"answered"}'
 npm run pharma -- insert problems '{"project":"stock-out-portal","title":"..."}'
@@ -26,7 +26,7 @@ npm run pharma -- insert problems '{"project":"stock-out-portal","title":"..."}'
 - Projects are `tracks` in code. Tasks with no project are errands. Task lanes: `now` (Priority; top = next step) or `later`.
 - Questions: `question`, `ask_who`, `answer`, status open | answered | dropped.
 - Problems: `title`, `detail`, status backlog | picked (solving now) | solved | parked.
-- Ideas: one-liners in buckets (`idea_groups`), `group_id` null = Unsorted; live statuses inbox/kept/parked, `dropped` = Let go.
+- Ideas: one flat list of one-liners (no buckets; `pharma_idea_groups` exists but is unused). Live statuses inbox/kept/parked, `dropped` = Let go.
 - Lower `sort` shows first; the CLI puts new questions, problems and errands on top.
 - After writing, tell him in plain words what changed. The app updates live.
 

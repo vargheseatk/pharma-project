@@ -6,7 +6,7 @@ import { TasksPanel } from './views/Tasks'
 import { Errands } from './views/Errands'
 import { Questions } from './views/Questions'
 import { Problems } from './views/Problems'
-import { Ideas, unsortedIdeas } from './views/Ideas'
+import { Ideas } from './views/Ideas'
 import { NewTrack, TrackDetails } from './views/Tracks'
 import { Settings } from './views/Settings'
 import { Login } from './views/Login'
@@ -75,13 +75,11 @@ function Shell() {
   }, [])
 
   const trackId = route.page === 'board' ? route.trackId : null
-  const bucket = route.page === 'board' ? route.bucket : undefined
 
   // The URL can pick the view: a project opens Projects, #v/<panel> opens that panel.
   useEffect(() => {
     if (route.page !== 'board') return
-    if (route.bucket !== undefined) setPanel('ideas')
-    else if (route.trackId) setPanel('tasks')
+    if (route.trackId) setPanel('tasks')
     else if (route.panel) setPanel(route.panel)
   }, [route])
 
@@ -109,11 +107,11 @@ function Shell() {
     tasks: 0,
     questions: data.questions.filter((q) => q.status === 'open').length,
     problems: data.problems.filter((p) => p.status === 'picked').length,
-    ideas: unsortedIdeas(data.ideas).length,
+    ideas: 0,
   }
   const showPanel = (p: Panel) => {
     setPanel(p)
-    if (route.page !== 'board' || route.panel || bucket !== undefined || (trackId && p !== 'tasks')) goTrack(null)
+    if (route.page !== 'board' || route.panel || (trackId && p !== 'tasks')) goTrack(null)
     window.scrollTo(0, 0)
   }
   const on = (p: Panel) => route.page === 'board' && panel === p
@@ -156,7 +154,7 @@ function Shell() {
             <p className="empty">Loading…</p>
           ) : route.page === 'board' ? (
             <div className={`board show-${panel}`}>
-              {panel === 'tasks' ? <TasksPanel trackId={trackId} /> : panel === 'questions' ? <Questions /> : panel === 'problems' ? <Problems /> : panel === 'ideas' ? <Ideas bucket={bucket ?? null} /> : <Errands />}
+              {panel === 'tasks' ? <TasksPanel trackId={trackId} /> : panel === 'questions' ? <Questions /> : panel === 'problems' ? <Problems /> : panel === 'ideas' ? <Ideas /> : <Errands />}
             </div>
           ) : (
             <Settings />

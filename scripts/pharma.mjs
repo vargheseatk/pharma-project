@@ -7,7 +7,7 @@
 //   npm run pharma -- question "text" [--project slug] [--who "Sameer"]
 //   npm run pharma -- problem "title" [--project slug] [--detail "..."] [--status backlog|picked]
 //   npm run pharma -- project "Name" [--purpose "..."]
-//   npm run pharma -- idea "text" [--bucket "Bucket name"]   (bucket created if new; none = Unsorted)
+//   npm run pharma -- idea "text"
 //   npm run pharma -- done <task id or prefix>
 //   npm run pharma -- insert <table> <json | @file.json>       tables: tracks, tasks, questions, problems
 //   npm run pharma -- update <table> <id> <json | @file.json>
@@ -109,13 +109,12 @@ const commands = {
   async snapshot() {
     const o = await owner()
     const q = (t) => db.from(db_(t)).select('*').eq('owner', o)
-    const [tracks, tasks, questions, problems, ideas, groups] = await Promise.all([
+    const [tracks, tasks, questions, problems, ideas] = await Promise.all([
       q('tracks').order('sort'),
       q('tasks').in('status', ['todo', 'doing', 'waiting']).order('sort'),
       q('questions').eq('status', 'open').order('sort'),
       q('problems').in('status', ['backlog', 'picked']).order('sort'),
       q('ideas').in('status', ['inbox', 'kept', 'parked']).order('sort'),
-      q('idea_groups').order('sort'),
     ].map(async (p) => check(await p)))
     const slug = Object.fromEntries(tracks.map((t) => [t.id, t.slug]))
     const tag = (r) => ({ ...r, owner: undefined, project: slug[r.track_id] ?? null })
@@ -126,7 +125,7 @@ const commands = {
       project_tasks: tasks.filter((t) => t.track_id).map(tag),
       open_questions: questions.map(tag),
       problems: problems.map(tag),
-      ideas: ideas.map((i) => ({ id: i.id, body: i.body, bucket: groups.find((g) => g.id === i.group_id)?.name ?? 'Unsorted' })),
+      ideas: ideas.map((i) => ({ id: i.id, body: i.body })),
     }, null, 2))
   },
 
@@ -158,16 +157,9 @@ const commands = {
     await add('problems', { title, detail: flags.detail ?? null, status: flags.status ?? 'backlog', ...(flags.project ? { project: flags.project } : {}), sort: await top(db_('problems')) })
   },
 
-  async idea({ pos, flags }) {
+  async idea({ pos }) {
     const body = pos.join(' ') || fail('idea text required')
-    let group_id = null
-    if (flags.bucket) {
-      const o = await owner()
-      const groups = check(await db.from(db_('idea_groups')).select('id, name').eq('owner', o))
-      const g = groups.find((x) => x.name.toLowerCase() === String(flags.bucket).toLowerCase())
-      group_id = g ? g.id : check(await db.from(db_('idea_groups')).insert({ owner: o, name: flags.bucket, sort: groups.length }).select('id').single()).id
-    }
-    await add('ideas', { body, group_id, source: 'claude', sort: await top(db_('ideas'), { group_id }) })
+    await add('ideas', { body, source: 'claude', sort: await top(db_('ideas')) })
   },
 
   async project({ pos, flags }) {
