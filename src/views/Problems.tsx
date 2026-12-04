@@ -112,11 +112,6 @@ function ProblemRow({ p, grip, open, onToggle }: { p: Problem; grip?: React.Reac
           </span>
           <Icon name="down" size={16} />
         </button>
-        {p.status === 'backlog' && (
-          <button className="btn small pick-up" onClick={() => set({ status: 'picked' })}>
-            Pick up
-          </button>
-        )}
       </div>
       {open && (
         <div className="item-body">
